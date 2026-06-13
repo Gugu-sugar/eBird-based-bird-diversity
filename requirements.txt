@@ -1,0 +1,10 @@
+# Runtime dependencies that are installable with pip.
+# ArcPy is provided by ArcGIS Pro and must not be installed from pip.
+pandas
+numpy
+geopandas
+statsmodels
+matplotlib
+requests
+boto3
+earthengine-api

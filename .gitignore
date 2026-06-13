@@ -1,0 +1,38 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local editor settings
+.vscode/
+.idea/
+
+# Temporary diagnostics
+scripts/_tmp_*.py
+
+# Logs and runtime scratch files
+*.log
+*.tmp
+*.bak
+
+# Project data and generated GIS outputs
+# These folders contain large raw/intermediate datasets or reproducible outputs.
+data/raw/
+data/interim/
+data/processed/
+data/external/
+data/boundaries/
+outputs/
+
+# ArcGIS/GeoDatabase locks and local workspaces
+*.lock
+*.sr.lock
+*.gdb/
+*.geodatabase/
