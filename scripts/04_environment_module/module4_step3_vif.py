@@ -13,12 +13,17 @@ ANALYSIS_CSV = os.path.join(WORKSPACE, "data", "interim", "grid_analysis.csv")
 df = pd.read_csv(ANALYSIS_CSV)
 
 # ── 候选自变量 ────────────────────────────────────────────────────────────────
+# v1 的 7 个 + v2 第二批 4 个（潮滩/距岸线/地类香农/保护地）
 CAND_VARS = ["ndvi_mean", "ndvi_cv", "water_pct", "elev_mean",
-             "ntl_mean",  "wetland_pct", "urban_pct"]
+             "ntl_mean",  "wetland_pct", "urban_pct",
+             "tidal_pct", "coast_dist", "lc_shannon", "pa_pct"]
 
-# 保留因变量和候选自变量均有效的行
-df_clean = df.dropna(subset=["freq_H"] + CAND_VARS)
-print(f"有效网格数（freq_H + 所有候选变量均非空）：{len(df_clean):,}")
+# VIF 必须在与回归（OLS/GWR/RF）完全相同的样本上计算：
+#   cl_count >= 5（与模块2主图一致）+ 因变量 residual 非空 + 所有候选变量非空
+# 因变量已改为 residual（模块2 freq_H~log_cl_c+log_cl_sq 的努力校正残差），
+# 与模块2热点定义保持一致。
+df_clean = df[df["cl_count"] >= 5].dropna(subset=["residual"] + CAND_VARS)
+print(f"有效网格数（cl_count>=5 + residual + 所有候选变量均非空）：{len(df_clean):,}")
 
 X = df_clean[CAND_VARS].astype(float)
 

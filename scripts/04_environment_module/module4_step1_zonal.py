@@ -10,8 +10,8 @@ import os
 WORKSPACE  = r"C:\Users\25316\Desktop\空间分析\小项目"
 GDB        = os.path.join(WORKSPACE, "outputs", "analysis.gdb")
 HS_OUT     = os.path.join(WORKSPACE, "outputs", "module2_rerun",
-                          "module2_20km_21_25_allyear_effort_cl5.gpkg")
-GPKG_LAYER = os.path.join(HS_OUT, "module2_20km_21_25_allyear_effort_cl5")
+                          "module2_12km_areaM_allyear_effort_cl5.gpkg")
+GPKG_LAYER = os.path.join(HS_OUT, "module2_12km_areaM_allyear_effort_cl5")
 ENV_DIR    = os.path.join(WORKSPACE, "data", "external", "env_rasters")
 
 # zone 用的 GDB 中间层（GPKG 的 FID_GRID 是 BigInteger，ZonalStats 不认）
@@ -20,7 +20,7 @@ ZONE_FC    = os.path.join(GDB, "grid_zone_ref")
 arcpy.env.workspace       = GDB
 arcpy.env.overwriteOutput = True
 arcpy.CheckOutExtension("Spatial")
-SR_ALBERS = arcpy.SpatialReference(4528)
+SR_ALBERS = arcpy.SpatialReference(102025)  # 匹配新12km网格 ESRI:102025（Asia North Albers）
 
 # ── 准备 zone 参考图层（GPKG → GDB，BigInteger → Long）────────────────────────
 # ZonalStatisticsAsTable 要求 zone field 为 Long/Short/String，不接受 BigInteger
@@ -39,6 +39,12 @@ env_rasters = {
     "ntl_mean":    "viirs_ntl_mean_2021_2025.tif",
     "wetland_pct": "esa_worldcover_wetland_pct.tif",
     "urban_pct":   "esa_worldcover_urban_pct.tif",
+    # ── 第二批解释变量（get_env_data_v2.py → split_gee_export_v2.py 产出）──
+    # 报告6.2 建议纳入：沿海核心栖息地 + 生境异质性 + 保护地
+    "tidal_pct":   "tidal_flat_pct.tif",      # 潮间带比例(%) Murray
+    "coast_dist":  "coast_distance_km.tif",   # 距海岸线距离(km) ETOPO1
+    "lc_shannon":  "lc_shannon.tif",          # 地类香农异质性 WorldCover
+    "pa_pct":      "wdpa_pct.tif",            # 保护地覆盖比例(%) WDPA
 }
 
 # ── 逐变量：重投影 → Zonal Statistics → Join 回 GPKG ─────────────────────────

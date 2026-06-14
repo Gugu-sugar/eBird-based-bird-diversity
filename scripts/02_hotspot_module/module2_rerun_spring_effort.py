@@ -25,7 +25,12 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor
 
 
 WORKSPACE = Path(r"C:\Users\25316\Desktop\空间分析\小项目")
-STUDY_SHP = WORKSPACE / "data" / "boundaries" / "study_area.shp"
+STUDY_SHP = Path(
+    os.environ.get(
+        "M2_STUDY_SHP",
+        str(WORKSPACE / "data" / "boundaries" / "study_area.shp"),
+    )
+)
 EBIRD_CSV = Path(
     os.environ.get(
         "M2_EBIRD_CSV",

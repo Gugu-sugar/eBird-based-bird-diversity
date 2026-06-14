@@ -9,9 +9,9 @@ import os
 WORKSPACE    = r"C:\Users\25316\Desktop\空间分析\小项目"
 GDB          = os.path.join(WORKSPACE, "outputs", "analysis.gdb")
 HS_OUT       = os.path.join(WORKSPACE, "outputs", "module2_rerun",
-                            "module2_20km_21_25_allyear_effort_cl5.gpkg")
+                            "module2_12km_areaM_allyear_effort_cl5.gpkg")
 # ArcPy 字段操作需要带图层名的完整路径
-GPKG_LAYER   = os.path.join(HS_OUT, "module2_20km_21_25_allyear_effort_cl5")
+GPKG_LAYER   = os.path.join(HS_OUT, "module2_12km_areaM_allyear_effort_cl5")
 ANALYSIS_CSV = os.path.join(WORKSPACE, "data", "interim", "grid_analysis.csv")
 
 arcpy.env.workspace       = GDB
